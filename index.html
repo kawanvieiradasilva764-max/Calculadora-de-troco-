@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Troco</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2ecc71;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+        .sucesso {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .erro {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora de Troco</h2>
+    
+    <div class="input-group">
+        <label for="valorCobrado">Valor a ser cobrado (R$):</label>
+        <input type="number" id="valorCobrado" step="0.01" min="0" placeholder="Ex: 25.50">
+    </div>
+    
+    <div class="input-group">
+        <label for="valorRecebido">Valor recebido (R$):</label>
+        <input type="number" id="valorRecebido" step="0.01" min="0" placeholder="Ex: 50.00">
+    </div>
+    
+    <button onclick="calcularTroco()">Calcular Troco</button>
+    
+    <div id="resultado" class="resultado"></div>
+</div>
+
+<script>
+function calcularTroco() {
+    // Captura os valores dos inputs e converte para números decimais
+    const valorCobrado = parseFloat(document.getElementById('valorCobrado').value);
+    const valorRecebido = parseFloat(document.getElementById('valorRecebido').value);
+    const elementoResultado = document.getElementById('resultado');
+
+    // Validação básica para ver se os campos estão preenchidos
+    if (isNaN(valorCobrado) || isNaN(valorRecebido)) {
+        elementoResultado.className = "resultado erro";
+        elementoResultado.innerText = "Por favor, preencha ambos os campos.";
+        elementoResultado.style.display = "block";
+        return;
+    }
+
+    // Lógica do cálculo
+    if (valorRecebido < valorCobrado) {
+        const falta = (valorCobrado - valorRecebido).toFixed(2);
+        elementoResultado.className = "resultado erro";
+        elementoResultado.innerText = `Dinheiro insuficiente! Falta pagar R$ ${falta}`;
+    } else if (valorRecebido === valorCobrado) {
+        elementoResultado.className = "resultado sucesso";
+        elementoResultado.innerText = "Valor exato! Não há troco.";
+    } else {
+        const troco = (valorRecebido - valorCobrado).toFixed(2);
+        elementoResultado.className = "resultado sucesso";
+        elementoResultado.innerText = `Troco a ser dado: R$ ${troco}`;
+    }
+
+    // Mostra o bloco de resultado na tela
+    elementoResultado.style.display = "block";
+}
+</script>
+
+</body>
+</html>
